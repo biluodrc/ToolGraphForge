@@ -1,0 +1,58 @@
+# Bash Tool-Using Agentic 数据生成配置文件
+
+# 数据目录
+data_dir: "data/raw"
+
+# 数据集配置
+datasets:
+  # 多步trace数据（强边来源）
+  multi_step_traces:
+    rlvr:
+      - "data/raw/rlvr/train.jsonl"
+      - "data/raw/rlvr/test.jsonl"
+    qwen:
+      - "data/raw/qwen/qwen3-235b-shell-tasks.json"
+    shellm:
+      - "data/raw/shellm/shellm-V3-simple-unix.jsonl"
+    toolmaxx:
+      - "data/raw/toolmaxx/Dans-Toolmaxx-ShellCommands.json"
+  
+  # 单步命令数据（工具能力扩展）
+  single_commands:
+    text_to_bash:
+      - "data/raw/text_to_bash/text_to_bash.json"
+    bashtrain:
+      - "data/raw/bashtrain/bashtrain.jsonl"
+  
+  # 原始语料库（弱边来源）
+  raw_corpus:
+    stack_edu_shell:
+      - "data/raw/stack_edu_shell/commands.txt"
+    the_stack:
+      - "data/raw/the_stack/shell_commands.txt"
+
+# 原始语料库处理配置
+raw_corpus_max_lines: 100000
+cooccurrence_window: 10
+
+# 工具图配置
+tool_graph_path: "data/generated/tool_graph.json"
+alpha: 1.0  # 强边（transition）权重系数
+beta: 0.2   # 弱边（co-occurrence）权重系数
+
+# 随机游走配置
+max_depth: 5        # 最大深度
+max_paths: 3        # 最大路径数
+branching_prob: 0.3 # 分支概率
+
+# 执行器配置
+executor_mode: "simulate"  # "real" 或 "simulate"
+sandbox_dir: null          # 沙箱目录（null表示自动创建）
+
+# 生成配置
+num_samples: 1000
+output_path: "data/generated/samples.jsonl"
+
+# 输出格式配置
+output_format: "jsonl"  # "jsonl" 或 "json"
+
